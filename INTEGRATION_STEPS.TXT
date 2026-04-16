@@ -1,0 +1,40 @@
+🛠️ Frontend & Backend Integration To-Do
+[ ] Fix vite.config.js Syntax
+
+Add the missing comma after '0.0.0.0'.
+
+Ensure the proxy block is inside server.
+
+Include the rewrite function to strip /api.
+
+[ ] Update src/api/client.js
+
+Set const API_BASE_URL = '/api';.
+
+Note: This ensures all Axios calls are caught by the Vite proxy.
+
+[ ] Verify src/api/auth.js
+
+Check that endpoints start with /v1 (e.g., client.post('/v1/auth/login')).
+
+Do not add /api here manually; the client handles it.
+
+[ ] Backend Environment Check
+
+Ensure Backend/.env has CORS_ALLOWED_ORIGINS=http://localhost:5173.
+
+Verify the Go backend is actually running on port 8082.
+
+[ ] Restart Services
+
+docker compose up -d app (to refresh backend env).
+
+npm run dev (to load the new Vite config).
+
+[ ] The Browser Test
+
+Open localhost:5173/login.
+
+Open Network Tab (F12).
+
+Click "Sign In" and verify the request URL looks like: http://localhost:5173/api/v1/auth/login.
